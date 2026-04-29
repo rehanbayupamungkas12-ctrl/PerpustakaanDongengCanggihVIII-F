@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Pustaka Dongeng | Kelas VIII-F</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@300;400;600;700&family=Playfair+Display:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: #e0cdb0; font-family: 'Inter', sans-serif; color: #2e241d; scroll-behavior: smooth; }
+    .library-container { max-width: 1400px; margin: 1.5rem auto; background: #fffaf2; box-shadow: 0 25px 45px rgba(0,0,0,0.1); border-radius: 2rem; overflow: hidden; }
+    .library-header { background: linear-gradient(135deg, #f3e7d9, #fef5ea); padding: 2rem; border-bottom: 1px solid #e9dccc; }
+    .header-top { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+    .judul-utama { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: #6b3f1f; }
+    .judul-utama i { color: #b47c48; margin-right: 10px; }
+    .real-time-clock { background: #e1d2bd; padding: 0.5rem 1.2rem; border-radius: 60px; font-weight: 600; font-size: 0.9rem; color: #4d311c; font-family: monospace; }
+    .deskripsi-perpus { font-size: 1rem; line-height: 1.5; background: #fff5ea; padding: 1rem 1.4rem; border-radius: 32px; border-left: 5px solid #d9ae7a; color: #4a3421; }
+    .section-title { font-size: 1.7rem; font-weight: 700; padding: 1rem 2rem 0; font-family: 'Playfair Display', serif; color: #5a3517; display: flex; align-items: center; gap: 12px; }
+    .book-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 2rem; padding: 2rem; }
+    .dongeng-card { background: #fff; border-radius: 28px; box-shadow: 0 8px 20px rgba(0,0,0,0.08); border: 1px solid #f0e2d2; opacity: 0; transform: translateY(30px); transition: all 0.25s ease; cursor: pointer; }
+    .dongeng-card.reveal { animation: fadeSlideUp 0.55s forwards; }
+    @keyframes fadeSlideUp { 0% { opacity: 0; transform: translateY(35px); } 100% { opacity: 1; transform: translateY(0); } }
+    .dongeng-card:hover { transform: translateY(-6px); box-shadow: 0 20px 28px -12px rgba(70,40,20,0.2); border-color: #dabb97; }
+    .dongeng-card:active { transform: scale(0.98); }
+    .card-content { padding: 1.5rem; flex: 1; }
+    .judul-dongeng { font-size: 1.2rem; font-weight: 700; font-family: 'Playfair Display', serif; color: #724826; margin-bottom: 0.5rem; display: flex; justify-content: space-between; }
+    .deskripsi-singkat { font-size: 0.85rem; color: #7b6248; margin: 0.75rem 0 1.2rem; line-height: 1.45; }
+    .action-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { flex: 1; padding: 8px 0; border-radius: 40px; font-weight: 600; font-size: 0.8rem; display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; border: none; background: #f2e8de; color: #5f3e23; transition: all 0.2s; }
+    .btn-download { background: #e9dbcc; }
+    .btn-read { background: #fff3e8; border: 1px solid #e2cfb8; }
+    .btn:hover { background: #dacdaf; transform: translateY(-2px); }
+    .modal-pdf { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(3px); }
+    .modal-content { background: #fff8f0; width: 90%; max-width: 1050px; height: 85vh; border-radius: 2rem; display: flex; flex-direction: column; overflow: hidden; }
+    .modal-header { display: flex; justify-content: space-between; align-items: center; padding: 1rem 1.5rem; background: #f1e2d2; border-bottom: 1px solid #dbcbb6; }
+    .modal-header h3 { font-family: 'Playfair Display', serif; font-weight: 600; color: #613f21; }
+    .modal-header button { background: none; border: none; font-size: 1.6rem; cursor: pointer; color: #8e623d; }
+    iframe { width: 100%; height: 100%; border: none; background: #fff; }
+    .footer-note { text-align: center; padding: 1rem; font-size: 0.8rem; border-top: 1px solid #e6d8c8; background: #faf2e7; color: #7a5b40; }
+    @media (max-width: 650px) { .library-container { margin: 0.6rem; border-radius: 1.5rem; } .book-grid { padding: 1rem; gap: 1.2rem; } .judul-utama { font-size: 1.3rem; } .section-title { font-size: 1.3rem; padding-left: 1rem; } }
+  </style>
+</head>
+<body>
+<div class="library-container">
+  <div class="library-header">
+    <div class="header-top">
+      <h1 class="judul-utama"><i class="fas fa-landmark"></i> Pustaka Dongeng Nusantara</h1>
+      <div class="real-time-clock"><i class="far fa-clock"></i> <span id="clockText">Memuat...</span></div>
+    </div>
+    <div class="deskripsi-perpus">
+      <i class="fas fa-feather-alt"></i> <strong>📚 Perpustakaan Digital Kelas VIII-F</strong> — Koleksi lengkap dongeng, fabel, & cerita inspiratif. <strong>📖 Baca langsung di web</strong> atau <strong>⬇️ unduh PDF</strong>.
+    </div>
+  </div>
+  <div class="section-title"><i class="fas fa-scroll"></i> <span>✨ Koleksi Cerita & Dongeng</span></div>
+  <div class="book-grid" id="bookGrid"></div>
+  <div class="footer-note"><i class="fas fa-mouse-pointer"></i> Klik "Baca Online" → tampil di web | "Unduh PDF" → simpan file</div>
+</div>
+
+<div id="pdfModal" class="modal-pdf">
+  <div class="modal-content">
+    <div class="modal-header"><h3 id="modalTitle">📖 Membaca Dongeng</h3><button id="closeModalBtn"><i class="fas fa-times-circle"></i></button></div>
+    <iframe id="pdfFrame" src=""></iframe>
+  </div>
+</div>
+
+<script>
+  // ========= NAMA FILE PDF (SUDAH RENAME PENDEK) =========
+  const koleksiDongeng = [
+    { id: 1, judul: "📘 PAJAK KITA (Edisi Fabel)", deskripsi: "Kisah Raja Lebah, anjing & kelinci, semut & jangkrik. Nilai moral kejujuran dan tanggung jawab.", filePdf: "pajak-kita.pdf", icon: "fas fa-honey-pot" },
+    { id: 2, judul: "🌍 Cerita untuk Bumi (WWF)", deskripsi: "Petualangan Tabbyboo, Mimi & Nina melawan sampah plastik. Belajar cinta lingkungan.", filePdf: "wwf-bumi.pdf", icon: "fas fa-leaf" },
+    { id: 3, judul: "🐺 Serigala Peniru & Keluarga Kambing", deskripsi: "Serigala licik meniru suara ibu kambing. Pesan kewaspadaan terhadap tipu daya.", filePdf: "serigala-kambing.pdf", icon: "fas fa-wolf" },
+    { id: 4, judul: "🚣 Perahu Kertas (Dee Lestari)", deskripsi: "Novel bestseller tentang mimpi, cinta, melukis & menulis. Kisah Kugy & Keenan.", filePdf: "perahu-kertas.pdf", icon: "fas fa-paper-plane" },
+    { id: 5, judul: "🌊 Laut Bercerita (Leila S. Chudori)", deskripsi: "Novel penghargaan sastra tentang perjuangan aktivis dan memori yang tak bisa dibungkam.", filePdf: "laut-bercerita.pdf", icon: "fas fa-water" },
+    { id: 6, judul: "👑 Panji Setaman (Kumpulan Dongeng)", deskripsi: "50+ dongeng: Air Mata Lilo, Jaka Singkir, Harimau Berbulu Emas, Lebah & Rusa, dll.", filePdf: "dongeng-nusantara.pdf", icon: "fas fa-crown" }
+  ];
+
+  const grid = document.getElementById('bookGrid');
+  const modal = document.getElementById('pdfModal');
+  const pdfFrame = document.getElementById('pdfFrame');
+  const modalTitle = document.getElementById('modalTitle');
+  const closeBtn = document.getElementById('closeModalBtn');
+
+  function render() {
+    grid.innerHTML = '';
+    koleksiDongeng.forEach(book => {
+      const card = document.createElement('div');
+      card.className = 'dongeng-card';
+      card.innerHTML = `
+        <div class="card-content">
+          <div class="judul-dongeng"><span><i class="${book.icon}"></i> ${book.judul}</span></div>
+          <div class="deskripsi-singkat">${book.deskripsi}</div>
+          <div class="action-buttons">
+            <button class="btn btn-read" data-id="${book.id}"><i class="fas fa-book-open"></i> Baca Online</button>
+            <button class="btn btn-download" data-id="${book.id}"><i class="fas fa-download"></i> Unduh PDF</button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+    attachEvents();
+  }
+
+  function attachEvents() {
+    document.querySelectorAll('.btn-read').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = parseInt(btn.dataset.id);
+        const book = koleksiDongeng.find(b => b.id === id);
+        if (book) { 
+          modalTitle.innerHTML = `<i class="fas fa-book"></i> ${book.judul}`; 
+          pdfFrame.src = book.filePdf; 
+          modal.style.display = 'flex'; 
+          document.body.style.overflow = 'hidden'; 
+        } else { 
+          alert('File PDF tidak ditemukan! Pastikan file ada di folder yang sama.'); 
+        }
+      });
+    });
+    document.querySelectorAll('.btn-download').forEach(btn => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const id = parseInt(btn.dataset.id);
+        const book = koleksiDongeng.find(b => b.id === id);
+        if (book) { 
+          const a = document.createElement('a'); 
+          a.href = book.filePdf; 
+          a.download = book.filePdf; 
+          document.body.appendChild(a);
+          a.click(); 
+          document.body.removeChild(a);
+        } else { 
+          alert('File tidak ditemukan!'); 
+        }
+      });
+    });
+  }
+
+  closeBtn.onclick = () => { modal.style.display = 'none'; pdfFrame.src = ''; document.body.style.overflow = 'auto'; };
+  window.onclick = (e) => { if (e.target === modal) { modal.style.display = 'none'; pdfFrame.src = ''; document.body.style.overflow = 'auto'; } };
+
+  function updateClock() { 
+    const now = new Date(); 
+    const hari = ['Minggu','Senin','Selasa','Rabu','Kamis','Jumat','Sabtu'][now.getDay()]; 
+    const jam = now.getHours().toString().padStart(2,'0'); 
+    const menit = now.getMinutes().toString().padStart(2,'0'); 
+    const detik = now.getSeconds().toString().padStart(2,'0'); 
+    document.getElementById('clockText').innerText = `${jam}:${menit}:${detik} | ${hari}`; 
+  }
+  updateClock(); 
+  setInterval(updateClock, 1000);
+
+  render();
+  setTimeout(() => { 
+    document.querySelectorAll('.dongeng-card').forEach(card => { 
+      const obs = new IntersectionObserver((e) => { 
+        e.forEach(entry => { 
+          if (entry.isIntersecting) { 
+            entry.target.classList.add('reveal'); 
+            obs.unobserve(entry.target); 
+          } 
+        }); 
+      }, { threshold: 0.2 }); 
+      obs.observe(card); 
+    }); 
+  }, 100);
+</script>
+</body>
+</html>
